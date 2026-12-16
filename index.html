@@ -37,4 +37,5 @@ document.querySelectorAll('[data-key]').forEach(b=>{let k=b.dataset.key;b.addEve
 addEventListener('keydown',e=>{if(['ArrowLeft','a','ArrowRight','d','ArrowUp','w',' '].includes(e.key))e.preventDefault();if(e.key==='ArrowLeft'||e.key==='a')keys.left=true;if(e.key==='ArrowRight'||e.key==='d')keys.right=true;if(e.key==='ArrowUp'||e.key==='w'||e.key===' ')keys.jump=true;if(e.key==='e')breakBlock();if(e.key==='q')placeBlock()});addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='a')keys.left=false;if(e.key==='ArrowRight'||e.key==='d')keys.right=false;if(e.key==='ArrowUp'||e.key==='w'||e.key===' ')keys.jump=false});
 terrain();load();resize();refreshInv();document.querySelector('#help').style.display='grid';loop();addEventListener('beforeunload',save);setInterval(save,5000);
 })();
-</script></body></html>
+</script><script type="module" src="./eka-online.js"></script>
+</body></html>
