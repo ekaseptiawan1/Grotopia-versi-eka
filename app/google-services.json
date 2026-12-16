@@ -1,0 +1,40 @@
+{
+  "project_info": {
+    "project_number": "357383565366",
+    "firebase_url": "https://grotopia-1-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "grotopia-1",
+    "storage_bucket": "grotopia-1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:357383565366:android:fb0009807da0658a326897",
+        "android_client_info": {
+          "package_name": "com.id.grotopia"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "357383565366-p3giu67iim3ljrrfrma4r6oulkgqnjlp.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA-Drsu-kV0oD-ZBUlmFMRAfDMvp8X1ek0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "357383565366-p3giu67iim3ljrrfrma4r6oulkgqnjlp.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
