@@ -12,6 +12,7 @@ on:
       - 'gradle.properties'
       - 'app/google-services.json'
       - '.github/workflows/android.yml'
+      - 'README.md'
 
 permissions:
   contents: read
