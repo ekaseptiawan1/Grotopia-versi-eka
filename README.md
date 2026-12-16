@@ -33,3 +33,5 @@ Prototipe browser lama masih tersimpan sebagai arsip pengembangan. Fokus pengemb
 ## Build APK otomatis
 
 Setiap perubahan kode Android akan menjalankan GitHub Actions **Build EKA GROTOPIA APK**. Setelah proses berhasil, unduh artefak `eka-grotopia-debug-apk` dari halaman Actions. APK debug tersedia untuk pengujian, bukan rilis produksi.
+
+Build pipeline: Android SDK packages are installed explicitly by GitHub Actions before compiling the debug APK.
