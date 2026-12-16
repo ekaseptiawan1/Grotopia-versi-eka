@@ -5,13 +5,40 @@ service cloud.firestore {
     function sameUser(uid) { return signedIn() && request.auth.uid == uid; }
 
     match /ekaProfiles/{uid} {
-      allow read: if signedIn();
+      // A player can read only their own private profile document.
+      allow read: if sameUser(uid);
+
       allow create: if sameUser(uid)
-        && request.resource.data.keys().hasOnly(['displayName','photoURL','createdAt'])
+        && request.resource.data.keys().hasOnly([
+          'uid', 'displayName', 'email', 'photoURL', 'providerId',
+          'createdAt', 'lastLoginAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'uid', 'displayName', 'email', 'photoURL', 'providerId',
+          'createdAt', 'lastLoginAt'
+        ])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.providerId == request.auth.token.firebase.sign_in_provider
         && request.resource.data.displayName is string
-        && request.resource.data.displayName.size() <= 24;
+        && request.resource.data.displayName.size() <= 80
+        && request.resource.data.photoURL is string
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.lastLoginAt is timestamp;
+
+      // Identity fields and creation time cannot be changed by the client.
       allow update: if sameUser(uid)
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName','photoURL']);
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.email == resource.data.email
+        && request.resource.data.providerId == resource.data.providerId
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['displayName', 'photoURL', 'lastLoginAt'])
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() <= 80
+        && request.resource.data.photoURL is string
+        && request.resource.data.lastLoginAt is timestamp;
+
       allow delete: if false;
     }
 
