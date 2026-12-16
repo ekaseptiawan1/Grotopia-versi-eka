@@ -29,3 +29,7 @@ Uji Gradle sync dan login di perangkat, lalu lanjutkan ke sinkronisasi dunia dan
 
 ## Catatan
 Prototipe browser lama masih tersimpan sebagai arsip pengembangan. Fokus pengembangan aktif adalah aplikasi Android native.
+
+## Build APK otomatis
+
+Setiap perubahan kode Android akan menjalankan GitHub Actions **Build EKA GROTOPIA APK**. Setelah proses berhasil, unduh artefak `eka-grotopia-debug-apk` dari halaman Actions. APK debug tersedia untuk pengujian, bukan rilis produksi.
