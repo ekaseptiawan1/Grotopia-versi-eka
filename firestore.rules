@@ -1,0 +1,45 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function sameUser(uid) { return signedIn() && request.auth.uid == uid; }
+
+    match /ekaProfiles/{uid} {
+      allow read: if signedIn();
+      allow create: if sameUser(uid)
+        && request.resource.data.keys().hasOnly(['displayName','photoURL','createdAt'])
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() <= 24;
+      allow update: if sameUser(uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName','photoURL']);
+      allow delete: if false;
+    }
+
+    match /ekaWorlds/{worldId} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['name','ownerUid','createdAt','width','height','description']);
+      allow update: if signedIn() && resource.data.ownerUid == request.auth.uid
+        && request.resource.data.ownerUid == resource.data.ownerUid;
+      allow delete: if signedIn() && resource.data.ownerUid == request.auth.uid;
+
+      match /tiles/{tileId} {
+        allow read: if signedIn();
+        allow write: if signedIn()
+          && get(/databases/$(database)/documents/ekaWorlds/$(worldId)).data.ownerUid == request.auth.uid;
+      }
+      match /farms/{farmId} {
+        allow read: if signedIn();
+        allow write: if signedIn()
+          && get(/databases/$(database)/documents/ekaWorlds/$(worldId)).data.ownerUid == request.auth.uid;
+      }
+    }
+
+    match /ekaTrades/{tradeId} {
+      allow read: if signedIn() &&
+        (resource.data.fromUid == request.auth.uid || resource.data.toUid == request.auth.uid);
+      allow create, update, delete: if false;
+    }
+  }
+}
