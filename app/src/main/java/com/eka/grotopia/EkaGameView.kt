@@ -66,6 +66,8 @@ class EkaGameView(context: Context) : SurfaceView(context), SurfaceHolder.Callba
     private fun update(dt: Float) {
         x = (x + movement * 5.2f * dt).coerceIn(1f, 68f)
         if (movement != 0) direction = movement
+        if (jumpPressed && vy == 0f) vy = -9.5f
+        jumpPressed = false
         vy += 22f * dt
         y += vy * dt
         val foot = (y + 0.85f).toInt()
@@ -74,8 +76,6 @@ class EkaGameView(context: Context) : SurfaceView(context), SurfaceHolder.Callba
             y = foot - 0.86f
             vy = 0f
         }
-        if (jumpPressed && vy == 0f) vy = -9.5f
-        jumpPressed = false
         if (y > 34f) { x = 7f; y = 18f; vy = 0f }
         val tx = (x.toInt() + direction).coerceIn(0, 69)
         val ty = (y.toInt() + 1).coerceIn(0, 33)
