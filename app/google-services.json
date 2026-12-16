@@ -15,13 +15,21 @@
       },
       "oauth_client": [
         {
+          "client_id": "357383565366-ae5sn3equ3lecbqb64os7nur5svu5km9.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.id.grotopia",
+            "certificate_hash": "df5ab121d442c5d2d95cd8eeb694f62509c0eef1"
+          }
+        },
+        {
           "client_id": "357383565366-p3giu67iim3ljrrfrma4r6oulkgqnjlp.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyA-Drsu-kV0oD-ZBUlmFMRAfDMvp8X1ek0"
+          "current_key": "AIzaSyCYgavjdIOyXS9NRMKcBwcxp0qNFwDvlMo"
         }
       ],
       "services": {
