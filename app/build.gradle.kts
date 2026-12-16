@@ -1,12 +1,13 @@
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
+    id("com.google.gms.google-services")
 }
 android {
     namespace = "com.eka.grotopia"
     compileSdk = 35
     defaultConfig {
-        applicationId = "com.eka.grotopia"
+        applicationId = "com.id.grotopia"
         minSdk = 23
         targetSdk = 35
         versionCode = 1
